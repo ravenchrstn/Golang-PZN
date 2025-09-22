@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- Template Test -->
+    <h1>Hey! My name is {{.Name}}. I have siblings:</h1>
+    {{with .Siblings}}
+    <h2>First: {{.First}}</h2>
+    <h2>Second: {{.Second}}</h2>
+    <h2>Third: {{.Third}}</h2>
+    <h2>Fourth: {{.Fourth}}</h2>
+    <h2>Fifth: {{.Fifth}}</h2>
+    {{else}}
+    <h2>I don't have siblings</h2>
+    {{end}}
+</body>
+</html>

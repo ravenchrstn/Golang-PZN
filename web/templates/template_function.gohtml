@@ -1,0 +1,10 @@
+{{define "template_function"}}
+{{template "header" .}}
+<h1>Hai, saya {{.Name}} from {{.Title}}</h1>
+{{range $index, $value := .Siblings}}
+<h2>{{$.GetNumber $index}}.{{$value}}</h2>
+{{else}}
+<h2>tidak punya siblings</h2>
+{{end}}
+{{template "footer"}}
+{{end}}

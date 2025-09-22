@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    {{if .Name}}
+    <h1>Hello {{.Name}}</h1>
+    {{else}}
+    <h1>Hello Bro</h1>
+    {{end}}
+
+    {{if gt .Value 90}}
+    <h2>Ini lebih gede</h2>
+    {{else if eq .Value 90}}
+    <h2>Ini sama nilainya</h2>
+    {{else}}
+    <h2>ini lebih kecil</h2>
+    {{end}}
+</body>
+</html>

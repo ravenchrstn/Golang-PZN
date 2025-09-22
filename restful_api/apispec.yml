@@ -1,0 +1,161 @@
+openapi: '3.0.3'
+info:
+  title: Category RESTful API
+  description: API Spec for Category RESTful API
+  version: '1.0.0'
+servers:
+  - url: https://localhost:3000/api
+security:
+  - "CategoryApiKeyAuth": []
+
+paths:
+  /categories:
+    get:
+      tags:
+        - Category
+      description: All Categories
+      summary: List All Categories
+      responses:
+        '200':
+          description: Succeed getting all categories
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code: 
+                    type: number
+                  status:
+                    type: string
+                  data:
+                    type: array
+                    items: 
+                      $ref: "#/components/schemas/Category"
+    post: 
+      tags:
+      - Category
+      requestBody:
+        content:
+          application/json:
+            schema: 
+              $ref: "#/components/schemas/requestBodyCategory"
+      responses:
+        '200':
+          description: "Succeed creating category"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                  status:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/Category"
+  /categories/{categoryId}:
+    get:
+      tags: 
+      - Category
+      summary: Getting a category by id
+      description: Getting a category
+      parameters:
+        - name: categoryId
+          in: path
+          required: true
+          description: Id of the category
+          schema:
+            type: number
+      responses:
+        '200': 
+          description: "Succeed getting a category"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                  status:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/Category"
+    put:
+      tags: 
+      - Category
+      summary: Updating a category by id
+      description: Updating a category
+      parameters:
+        - name: categoryId
+          in: path
+          required: true
+          description: Id of the category
+          schema:
+            type: number
+      requestBody:
+        description: Category data to update
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/requestBodyCategory"
+      responses:
+        '200': 
+          description: "Succeed updating a category"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                  status:
+                    type: string
+                  data:
+                    $ref: "#/components/schemas/Category"
+    delete:
+      tags: 
+      - Category
+      summary: Deleting a category by id
+      description: Deleting a category
+      parameters:
+        - name: categoryId
+          in: path
+          required: true
+          description: Id of the category
+          schema:
+            type: number
+      responses:
+        '200': 
+          description: "Succeed deleting a category"
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  code:
+                    type: number
+                  status:
+                    type: string
+      
+components:
+  schemas:
+    "Category":
+      type: object
+      properties:
+        id:
+          type: number
+        name:
+          type: string
+    "requestBodyCategory":
+      type: object
+      properties:
+        name:
+          type: string
+  securitySchemes:
+    "CategoryApiKeyAuth":
+      type: apiKey
+      in: "header"
+      name: "CategoryApiKey"
+      description: "Authentication for Category API using apiKey"
+
+            
